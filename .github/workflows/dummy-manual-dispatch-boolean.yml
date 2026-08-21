@@ -1,0 +1,31 @@
+name: Dummy Manual Dispatch (Boolean Inputs)
+on:
+  workflow_dispatch:
+    inputs:
+      trigger_a:
+        description: 'Run job A?'
+        type: boolean
+        required: true
+        default: false
+      trigger_b:
+        description: 'Run job B?'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  job_a:
+    name: Job A
+    runs-on: ubuntu-latest
+    if: ${{ inputs.trigger_a }}
+    steps:
+      - name: Say hello from A
+        run: echo "Job A triggered (trigger_a=${{ inputs.trigger_a }})"
+
+  job_b:
+    name: Job B
+    runs-on: ubuntu-latest
+    if: ${{ inputs.trigger_b }}
+    steps:
+      - name: Say hello from B
+        run: echo "Job B triggered (trigger_b=${{ inputs.trigger_b }})"
