@@ -14,6 +14,13 @@ on:
         default: false
 
 jobs:
+  always_run:
+    name: Always Run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello regardless of inputs
+        run: echo "This step always runs, no matter the trigger_a/trigger_b values"
+
   job_a:
     name: Job A
     runs-on: ubuntu-latest
